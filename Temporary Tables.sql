@@ -18,3 +18,16 @@ first_name AS First_name,
 last_name AS Last_name, 
 favorite_movie AS Favorite_movie
 FROM Parks_and_Recreation.temp_table;
+
+SELECT *
+FROM Parks_and_Recreation.employee_salary;
+
+DROP TEMPORARY TABLE IF EXISTS Parks_and_Recreation.salary_over_50k;
+
+CREATE TEMPORARY TABLE Parks_and_Recreation.salary_over_50k
+SELECT *
+FROM Parks_and_Recreation.employee_salary
+WHERE salary >= 50000;
+
+SELECT *
+FROM Parks_and_Recreation.salary_over_50k;
